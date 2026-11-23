@@ -1,0 +1,18 @@
+# Saves Magnet's current settings to magnet/settings.plist.
+# Run this after changing shortcuts or snap areas in Magnet, then commit the plist.
+DOMAIN=com.crowdcafe.windowmagnet
+OUT="$(dirname "$0")/settings.plist"
+
+defaults export "$DOMAIN" "$OUT"
+
+# Drop machine-local state so the file only changes when a setting does
+for key in launchCounter lastPreferenceSync \
+  "NSStatusItem Preferred Position Item-0" \
+  "NSWindow Frame NSColorPanel" \
+  "NSSplitView Subview Frames NSColorPanelSplitView" \
+  "NSToolbar Configuration com.apple.NSColorPanel"; do
+  /usr/libexec/PlistBuddy -c "Delete :'$key'" "$OUT" 2>/dev/null
+done
+
+plutil -convert xml1 "$OUT"
+echo "Exported Magnet settings to $OUT"

@@ -69,6 +69,11 @@
       "label": "Create Karabiner config directory",
       "command": "mkdir -p ~/.config",
       "sudo": false
+    },
+    {
+      "label": "Restore Magnet settings (asks first)",
+      "command": "/bin/bash $DOTFILES/magnet/import",
+      "sudo": false
     }
   ],
   "symlinks": [

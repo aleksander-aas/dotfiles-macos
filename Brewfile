@@ -6,6 +6,7 @@ tap 'homebrew/bundle'
 #$cask_args appdir: '/Applications'
 
 # General setup
+brew 'mas' # Installs Mac App Store apps; needs you signed in to the App Store
 brew 'coreutils' # In case the ones existing is outdated.
 brew 'git'
 brew 'htop'
@@ -39,6 +40,9 @@ cask 'proton-mail'
 cask 'signal'
 cask 'docker-desktop'
 cask 'claude-code'
+
+# Mac app store apps
+mas 'Magnet', id: 441258766
 
 # Keyboard: Karabiner remaps Caps Lock to Ctrl+Cmd+T, Hammerspoon acts on it
 cask 'hammerspoon'

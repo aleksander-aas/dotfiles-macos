@@ -88,3 +88,15 @@ Two separate p10k configs exist — `zsh/.p10k-ghostty.zsh` and `zsh/.p10k-intel
 ## Committed `.venv/`
 
 A Python 3.9 venv at `.venv/` is committed to the repo. It is linked to the macOS CLT Python at `/Library/Developer/CommandLineTools/...`. Do not delete or replace it without understanding the dependency.
+
+## Magnet
+
+Magnet (window snapping, App Store version) keeps its settings in `~/Library/Preferences/com.crowdcafe.windowmagnet.plist`. That file is **not** symlinked: `cfprefsd` caches preferences and replaces the plist on write, so a symlink gets detached. Instead:
+
+- `magnet/export` runs `defaults export` into `magnet/settings.plist`, strips machine-local keys (launch counter, window frames, last sync time) and converts it to XML. Run it after changing Magnet settings and commit the plist.
+- `magnet/import` asks before doing anything, and first points out that iCloud sync is an alternative. On yes it quits Magnet and runs `defaults import`. The installer runs it.
+- Magnet itself comes from the Brewfile via `mas` (App Store id 441258766), which needs an App Store sign-in.
+
+Shortcuts and snap areas live in `horizontalCommands` / `verticalCommands` as JSON stored in `<data>` blobs, so diffs of those keys are base64 and not readable.
+
+Magnet also syncs its preferences through iCloud (`preferencesSync`), so a machine signed in to the same Apple ID may pick up settings without the import.

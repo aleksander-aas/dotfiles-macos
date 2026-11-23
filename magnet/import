@@ -1,0 +1,16 @@
+# Offers to load magnet/settings.plist into Magnet. Magnet must not be running,
+# or it writes its in-memory settings back over the imported ones when it quits.
+DOMAIN=com.crowdcafe.windowmagnet
+IN="$(dirname "$0")/settings.plist"
+
+echo "Magnet can sync its settings through iCloud. If this Mac uses the same"
+echo "Apple ID as your other Macs, turn on sync in Magnet's settings instead."
+read -r -p "Restore Magnet settings from the dotfiles backup? [y/N] " answer
+if [[ "$answer" != [yY] ]]; then
+  echo "Skipping Magnet restore"
+  exit 0
+fi
+
+osascript -e 'quit app "Magnet"' 2>/dev/null
+defaults import "$DOMAIN" "$IN"
+echo "Imported Magnet settings. Start Magnet to use them."
