@@ -40,6 +40,12 @@ The installer runs commands in `config.json` then creates symlinks. It will prom
 | `agents/AGENTS.md` | `~/.config/opencode/AGENTS.md` and `~/.claude/CLAUDE.md` (global agent instructions) |
 | `hammerspoon/init.lua` | `~/.hammerspoon/init.lua` |
 | `karabiner/` | `~/.config/karabiner/` (whole directory — see below) |
+| `claude/scheduled-tasks/tech-news-digest/` | `~/.claude/scheduled-tasks/tech-news-digest/` (see `claude/README.md`) |
+| `claude/tech-news/interests.md` | `~/tech-news/interests.md` |
+
+## Claude scheduled tasks
+
+`claude/` holds Claude Code scheduled-task prompts and their inputs. The repo is public: recipient addresses live in `~/tech-news/delivery.md`, which is local only (the installer copies `claude/tech-news/delivery.example.md` there if missing). Never commit real email addresses, keys or tokens into `claude/`. The schedule itself is stored by the Claude desktop app, not in `SKILL.md`, so it must be re-registered on a new machine; `claude/README.md` lists the steps and cron expressions.
 
 ## opencode and oh-my-openagent
 
