@@ -34,10 +34,7 @@ The installer runs commands in `config.json` then creates symlinks. It will prom
 | `ghostty/config` | `~/.config/ghostty/config` |
 | `github/` | `~/.github/` (broken) |
 | `ssh/config` | `~/.ssh/config` (not in installer) |
-| `opencode/opencode.jsonc` | `~/.config/opencode/opencode.jsonc` |
-| `opencode/tui.json` | `~/.config/opencode/tui.json` |
-| `opencode/agent/` | `~/.config/opencode/agent/` |
-| `agents/AGENTS.md` | `~/.config/opencode/AGENTS.md` and `~/.claude/CLAUDE.md` (global agent instructions) |
+| `agents/AGENTS.md` | `~/.claude/CLAUDE.md` (global agent instructions) |
 | `hammerspoon/init.lua` | `~/.hammerspoon/init.lua` |
 | `karabiner/` | `~/.config/karabiner/` (whole directory — see below) |
 | `claude/scheduled-tasks/tech-news-digest/` | `~/.claude/scheduled-tasks/tech-news-digest/` (see `claude/README.md`) |
@@ -46,14 +43,6 @@ The installer runs commands in `config.json` then creates symlinks. It will prom
 ## Claude scheduled tasks
 
 `claude/` holds Claude Code scheduled-task prompts and their inputs. The repo is public: recipient addresses live in `~/tech-news/delivery.md`, which is local only (the installer copies `claude/tech-news/delivery.example.md` there if missing). Never commit real email addresses, keys or tokens into `claude/`. The schedule itself is stored by the Claude desktop app, not in `SKILL.md`, so it must be re-registered on a new machine; `claude/README.md` lists the steps and cron expressions.
-
-## opencode and oh-my-openagent
-
-opencode comes from the Brewfile. oh-my-openagent (omo) is not installed separately: it is listed under `plugin` in `opencode/opencode.jsonc`, and opencode downloads it on first start. The rest of `~/.config/opencode` (`node_modules`, lockfiles, omo state) is machine-local, so only these individual files are symlinked, not the whole directory.
-
-- `opencode/agent/quick.md`: a cheap Sonnet primary agent (switch with Tab) that denies omo's heavy tools to keep the context small.
-- The `ocl` alias in `.zshrc` runs opencode with `OPENCODE_PURE=1` (no plugins, so no omo) on Sonnet.
-- `skills.paths` in `opencode.jsonc` points to `~/code/jbf/agent-skills`, which must be cloned separately.
 
 ## Caps Lock opens the terminal
 
@@ -88,7 +77,6 @@ Two separate p10k configs exist — `zsh/.p10k-ghostty.zsh` and `zsh/.p10k-intel
 
 ## Brewfile notes
 
-- `opencode` is installed via a custom tap: `anomalyco/tap/opencode` — not in the standard Homebrew index.
 - Java casks (`temurin@17`, `temurin@21`) must be installed before `.javaconfig` runs successfully (it references `/Library/Java/JavaVirtualMachines/temurin-17.jdk` etc.).
 
 ## Committed `.venv/`
