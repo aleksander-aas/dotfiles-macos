@@ -74,6 +74,16 @@
       "label": "Restore Magnet settings (asks first)",
       "command": "/bin/bash $DOTFILES/magnet/import",
       "sudo": false
+    },
+    {
+      "label": "Create Claude scheduled-tasks and tech-news directories",
+      "command": "mkdir -p ~/.claude/scheduled-tasks ~/tech-news/digests",
+      "sudo": false
+    },
+    {
+      "label": "Create tech-news delivery.md from the example if missing (fill in recipients by hand)",
+      "command": "cp -n $DOTFILES/claude/tech-news/delivery.example.md ~/tech-news/delivery.md",
+      "sudo": false
     }
   ],
   "symlinks": [
@@ -136,6 +146,16 @@
       "label": "Karabiner config (Caps Lock sends Ctrl+Cmd+T)",
       "src": "$DOTFILES/karabiner/",
       "dest": "$HOME/.config/karabiner/"
+    },
+    {
+      "label": "Claude scheduled task: tech-news-digest (re-register the schedule in the Claude app, see claude/README.md)",
+      "src": "$DOTFILES/claude/scheduled-tasks/tech-news-digest/",
+      "dest": "$HOME/.claude/scheduled-tasks/tech-news-digest/"
+    },
+    {
+      "label": "Tech news digest interests",
+      "src": "$DOTFILES/claude/tech-news/interests.md",
+      "dest": "$HOME/tech-news/interests.md"
     }
   ]
 }
