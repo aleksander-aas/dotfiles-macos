@@ -11,6 +11,8 @@ Recipients and sender live in `delivery.md` next to this file (local only, not i
 - The big picture: strategy and statements from tech leaders (e.g. Jensen Huang, Sam Altman, Satya Nadella, Dario Amodei), chips and AI infrastructure, where the industry is heading
 - AI coding tools and agents (Claude Code, Copilot, Cursor, etc.)
 - .NET / C#
+- Next.js / Node
+- Typescript
 - Angular and frontend tooling
 - Azure
 - Vercel / Supabase
