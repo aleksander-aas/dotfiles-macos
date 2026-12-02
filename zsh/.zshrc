@@ -188,6 +188,18 @@ nvm() { _nvm_load && nvm "$@" }
 export SSH_AUTH_SOCK="$HOME/.ssh/proton-pass-ssh-agent.sock"
 
 ##################################
+## Claude Code accounts         ##
+##################################
+# Repos under ~/code/jbf use the JBF subscription, everything else the private one.
+claude() {
+  if [[ $PWD/ == $HOME/code/jbf/* ]]; then
+    CLAUDE_CONFIG_DIR=$HOME/.claude-jbf command claude "$@"
+  else
+    command claude "$@"
+  fi
+}
+
+##################################
 ## Syntax highlighting          ##
 ##################################
 # Must be sourced last so it can wrap every widget defined above.
