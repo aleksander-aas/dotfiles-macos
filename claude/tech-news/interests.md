@@ -12,7 +12,7 @@ Recipients and sender live in `delivery.md` next to this file (local only, not i
 - AI coding tools and agents (Claude Code, Copilot, Cursor, etc.)
 - .NET / C#
 - Next.js / Node
-- Some fun news from ycombinator that is relevant or just fun
+- Hacker News (news.ycombinator.com): always include 1–2 stories from the current front page that are either relevant to the topics above or just fun/interesting. Check the front page directly (https://news.ycombinator.com/), and link both the article and the HN discussion.
 - Typescript
 - Frontend tooling
 - Azure
@@ -27,6 +27,7 @@ Recipients and sender live in `delivery.md` next to this file (local only, not i
 ## Sources
 - Norwegian: only sites without a paywall, e.g. Kode24, Digi.no (free articles only), NRK Beta. Skip paywalled articles (e.g. DN+, E24+, Finansavisen).
 - English: anything credible; prefer primary sources (official blogs, release notes, interviews) over rewrites.
+- Hacker News front page (https://news.ycombinator.com/) is an approved source for the Hacker News topic.
 
 ## Feedback log
 <!-- Add notes like "more about X", "less about Y", "this source is noise" -->
