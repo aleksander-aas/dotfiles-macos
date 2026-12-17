@@ -201,3 +201,7 @@ claude() {
 ##################################
 # Must be sourced last so it can wrap every widget defined above.
 source $HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+# Side-by-side .NET SDKs (9, 10, 11) from the pkg installer, ahead of Homebrew's SDK 11-only dotnet
+export DOTNET_ROOT=/usr/local/share/dotnet
+export PATH="$DOTNET_ROOT:$PATH"
