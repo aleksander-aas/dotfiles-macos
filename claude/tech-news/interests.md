@@ -12,8 +12,9 @@ Recipients and sender live in `delivery.md` next to this file (local only, not i
 - AI coding tools and agents (Claude Code, Copilot, Cursor, etc.)
 - .NET / C#
 - Next.js / Node
+- Some fun news from ycombinator that is relevant or just fun
 - Typescript
-- Angular and frontend tooling
+- Frontend tooling
 - Azure
 - Vercel / Supabase
 - Insurance tech (insurtech) and Norwegian finance/insurance IT
